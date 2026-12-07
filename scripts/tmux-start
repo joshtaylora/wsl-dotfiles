@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Start (or attach to) the "main" tmux session with home / Obsidian / dotfiles windows.
+set -euo pipefail
+
+SESSION="main"
+VAULT="/mnt/c/Users/Joshu/Obsidian/PKM-Desktop"
+
+if ! tmux has-session -t "$SESSION" 2>/dev/null; then
+  tmux new-session -d -s "$SESSION" -n home -c "$HOME"
+  tmux new-window -t "$SESSION" -n Obsidian -c "$VAULT"
+  tmux new-window -t "$SESSION" -n dotfiles -c "$HOME/dotfiles"
+  tmux select-window -t "$SESSION:home"
+fi
+
+if [ -n "${TMUX:-}" ]; then
+  tmux switch-client -t "$SESSION"
+else
+  tmux attach-session -t "$SESSION"
+fi

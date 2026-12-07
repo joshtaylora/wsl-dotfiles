@@ -14,3 +14,5 @@ link ~/.tmux.conf    ~/dotfiles/tmux/.tmux.conf
 link ~/.gitconfig    ~/dotfiles/git/.gitconfig
 link ~/.config/nvim  ~/dotfiles/nvim/.config/nvim
 link ~/.config/fish  ~/dotfiles/fish/.config/fish
+link ~/.local/bin/tmux-start ~/dotfiles/scripts/tmux-start
+link ~/.config/wezterm ~/dotfiles/wezterm/.config/wezterm

@@ -8,3 +8,14 @@ if status is-interactive
 end
 
 fish_add_path /mnt/c/Users/Joshu/Obsidian/obsidian-config/bin
+
+zoxide init fish --cmd cd | source
+
+# Auto-start the main tmux session (see ~/.local/bin/tmux-start)
+if status is-interactive; and not set -q TMUX
+    tmux-start
+end
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/josh/.local/bin" $PATH

@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# obs-help: terminal cheatsheet for the obsidian.nvim setup (see nvim/lua/plugins/obsidian.lua)
+# Usage: obs-help [keys|links|daily|commands|notes|all]   (default: all)
+
+set -u
+
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
+  H=$'\e[1;33m' K=$'\e[36m' D=$'\e[2m' B=$'\e[1m' R=$'\e[0m'
+else
+  H="" K="" D="" B="" R=""
+fi
+
+section() { printf '\n%s%s%s\n%s%s%s\n' "$H" "$1" "$R" "$D" "$(printf '%*s' "${#1}" '' | tr ' ' '-')" "$R"; }
+row() { printf '  %s%-*s%s %s\n' "$K" "${W:-16}" "$1" "$R" "$2"; }
+
+keys() {
+  section "Leader keys (<leader> = Space)"
+  row "<leader>oo" "Open note (quick switch)"
+  row "<leader>on" "New note"
+  row "<leader>os" "Search vault (ripgrep)"
+  row "<leader>ot" "Today's daily note"
+  row "<leader>oy" "Yesterday's daily note"
+  row "<leader>od" "Browse daily notes"
+  row "<leader>ob" "Backlinks to this note"
+  row "<leader>ol" "Links in this note"
+  row "<leader>oT" "Tags"
+  row "<leader>oc" "Table of contents"
+  row "<leader>op" "Insert template"
+  row "<leader>oi" "Paste image from clipboard"
+  row "<leader>or" "Rename note + fix links"
+  row "<leader>ow" "Switch vault"
+}
+
+links() {
+  section "In a note (normal mode)"
+  row "<CR>" "Follow link / toggle checkbox / fold heading"
+  row "]o  [o" "Next / previous link"
+  section "Completion (insert mode)"
+  row "[[" "Note links"
+  row "[[##" "Headings"
+  row "[[^" "Blocks"
+  row "#" "Tags"
+  row "[^" "Footnotes"
+  printf '  %sNeeds 2+ chars by default.%s\n' "$D" "$R"
+}
+
+daily() {
+  section "Daily notes"
+  W=20
+  row ":Obsidian today" "Open/create today (periodic_notes/daily)"
+  row ":Obsidian today -1" "Offset, or a date like 2026-3-1"
+  row ":Obsidian yesterday" "Previous day"
+  row ":Obsidian tomorrow" "Next day"
+  row ":Obsidian dailies" "List dailies in a range"
+  W=16
+}
+
+commands() {
+  section ":Obsidian <command>"
+  W=22
+  row "new" "New note"
+  row "new_from_template" "New note from a template"
+  row "quick_switch" "Fuzzy-open a note"
+  row "search" "Grep the vault"
+  row "backlinks" "Notes linking here"
+  row "links" "Links in this note"
+  row "tags" "Browse tags"
+  row "toc" "Outline of this note"
+  row "template" "Insert a template"
+  row "paste_img" "Paste image from clipboard"
+  row "rename" "Rename + fix links"
+  row "toggle_checkbox" "Cycle checkbox state"
+  row "workspace" "Switch vault"
+  row "open" "Open in the Obsidian app"
+  row "check" "Check the vault"
+  row "help / helpgrep" "Plugin docs"
+  section "Visual mode"
+  row "extract_note" "Selection -> new note"
+  row "link" "Selection -> link to existing note"
+  row "link_new" "Selection -> link to new note"
+  W=16
+  printf '  %s:checkhealth obsidian  verifies the setup%s\n' "$D" "$R"
+}
+
+notes() {
+  section "Good to know"
+  printf '  %s*%s Vault: ~/Obsidian/PKM-Desktop. Add others in workspaces.\n' "$B" "$R"
+  printf '  %s*%s Autoformat is OFF in vault notes; %s:LazyFormat%s still works.\n' "$B" "$R" "$K" "$R"
+  printf '  %s*%s Templater (<%% %%>), Dataview, Tasks, Bases need the Obsidian app.\n' "$B" "$R"
+  printf '  %s*%s Daily notes made here do not run Templater; create them in Obsidian.\n' "$B" "$R"
+  printf '  %s*%s Rename rewrites links vault-wide. No git history: test first.\n' "$B" "$R"
+}
+
+case "${1:-all}" in
+  keys) keys ;;
+  links) links ;;
+  daily) daily ;;
+  commands | cmds) commands ;;
+  notes) notes ;;
+  all)
+    printf '%sobsidian.nvim cheatsheet%s  %s(obs-help [keys|links|daily|commands|notes])%s\n' "$B" "$R" "$D" "$R"
+    keys; links; daily; commands; notes
+    printf '\n'
+    ;;
+  -h | --help | help) sed -n '2,3p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) printf 'unknown section: %s (try: keys links daily commands notes all)\n' "$1" >&2; exit 1 ;;
+esac

@@ -5,3 +5,5 @@
 vim.keymap.set({ "n", "i", "v" }, "<RightMouse>", "<Nop>") -- disable default right-click behavior
 vim.keymap.set("n", "<RightMouse>", '"+p', { noremap = true, silent = true })
 vim.keymap.set("i", "<RightMouse>", "<C-r>+", { noremap = true, silent = true })
+-- Set "jk" to Esc in insert mode
+vim.keymap.set("i", "jk", "<Esc>")
