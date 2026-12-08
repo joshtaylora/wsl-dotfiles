@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# dots status        what differs from GitHub
+# dots sync [msg]    commit, pull, relink, push
+# dots link          (re)create the symlinks
+set -euo pipefail
+DOTFILES="$(git -C "$(dirname "$(readlink -f "$0")")" rev-parse --show-toplevel)"
+cd "$DOTFILES"
+
+case "${1:-status}" in
+  status)
+    git fetch -q
+    git status -sb
+    ;;
+  link)
+    ./install.sh
+    ;;
+  sync)
+    if [ -n "$(git status --porcelain)" ]; then
+      git status -s
+      read -rp "Commit and push all of the above? [y/N] " ok
+      [[ "$ok" == [yY] ]] || exit 1
+      git add -A
+      git commit -m "${2:-Update dotfiles ($(hostname), $(date +%F))}"
+    fi
+    git pull --rebase
+    ./install.sh
+    git push
+    ;;
+  *)
+    sed -n '2,4s/^# //p' "$(readlink -f "$0")"
+    exit 2
+    ;;
+esac

@@ -1,3 +1,10 @@
+# PATH lives here, not in fish_variables (which is machine-local and gitignored).
+fish_add_path -g /mnt/c/Users/Joshu/Obsidian/obsidian-config/bin ~/.local/share/bob/nvim-bin
+fish_add_path -g -m ~/.local/bin
+
+set -gx EDITOR nvim
+set -gx VISUAL nvim
+
 if status is-interactive
     # Abbreviations (ported from zsh; expand in place when you press space)
     abbr -a clip clip.exe
@@ -7,15 +14,9 @@ if status is-interactive
     abbr -a gp git push
 end
 
-fish_add_path /mnt/c/Users/Joshu/Obsidian/obsidian-config/bin
-
-zoxide init fish --cmd cd | source
+type -q zoxide; and zoxide init fish --cmd cd | source
 
 # Auto-start the main tmux session (see ~/.local/bin/tmux-start)
 if status is-interactive; and not set -q TMUX
     tmux-start
 end
-
-
-# Added by Antigravity CLI installer
-set -gx PATH "/home/josh/.local/bin" $PATH
